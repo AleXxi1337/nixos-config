@@ -115,11 +115,11 @@
         "nixpkgs": "nixpkgs"
       },
       "locked": {
-        "lastModified": 1795786725,
-        "narHash": "sha256-Zp+6Adzki43rTFbSXdJKQCtBKs48xCc+UuEEz//qyEw=",
+        "lastModified": 1795787323,
+        "narHash": "sha256-tYomVlxdPJIW6xJEPx0BZ1cfJ5Zd3hfBVRTsGJmDUxk=",
         "owner": "AleXxi1337",
         "repo": "kirin",
-        "rev": "ebedc76bb83470bb9ec813f3a41b1c9e1de1a40a",
+        "rev": "3e775b484865d3541c223f9feed61d331c593015",
         "type": "github"
       },
       "original": {
