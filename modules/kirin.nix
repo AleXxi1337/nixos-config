@@ -18,6 +18,9 @@
     # A swapfile as big as the RAM, for hibernation.
     hibernation.enable = true;
 
+    # Preserve battery health (Settings → Power): charge below 70%, up to 75%.
+    battery.chargeLimit = [ 70 75 ];
+
     # Arial, Times New Roman… (unfree; allowed in nix.nix). OnlyOffice
     # doesn't see system fonts: home/corefonts.nix copies them for it.
     fonts.microsoft = true;
