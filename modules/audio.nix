@@ -1,12 +1,5 @@
 { ... }:
 {
-  security.rtkit.enable = true;
-
-  services.pipewire = {
-    enable = true;
-    alsa.enable = true;
-    alsa.support32Bit = true;
-    pulse.enable = true;
-    jack.enable = true;
-  };
+  # PipeWire with ALSA and PulseAudio is kirin's; on top of it:
+  services.pipewire.jack.enable = true;
 }

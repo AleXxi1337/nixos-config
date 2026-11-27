@@ -1,8 +1,8 @@
 {
   username,
   pkgs,
+  unstablePkgs,
   zenBrowser,
-  matuPkg,
   ...
 }:
 {
@@ -10,12 +10,6 @@
 
   home.username = username;
   home.homeDirectory = "/home/${username}";
-  services.udiskie = {
-    enable = true;
-    automount = true;
-    notify = true;
-    tray = "auto";
-  };
 
   home.stateVersion = "26.05";
 
@@ -26,8 +20,6 @@
     chromium
 
     # Terminal
-    kitty
-    fzf
     btop
     fastfetch
     oh-my-posh
@@ -39,15 +31,8 @@
     nixfmt
     ripgrep
     lazygit
-    claude-code
+    unstablePkgs.claude-code
     uv
-
-    # Desktop / Wayland
-    awww
-    quickshell
-    brightnessctl
-    matugen
-    nwg-displays
 
     #Archives
     file-roller
@@ -62,8 +47,9 @@
 
     # Apps
     telegram-desktop
+    discord
+    spotify
     pavucontrol
-    nautilus
     qalculate-qt
     onlyoffice-desktopeditors
     kdePackages.kdeconnect-kde
@@ -72,7 +58,6 @@
     nwg-look
     qt6Packages.qt6ct
     libsForQt5.qt5ct
-    glib
     gsettings-desktop-schemas
     (colloid-gtk-theme.override {
       colorVariants = [
@@ -80,21 +65,9 @@
         "light"
       ];
     })
-    colloid-icon-theme
-    bibata-cursors
 
-    # Utils
-    stow
-    imagemagick
-    jq
-    matuPkg
+    jellyfin-media-player
 
-    # Fonts
-    roboto
-    nerd-fonts.jetbrains-mono
-    noto-fonts
-    noto-fonts-cjk-sans
-    noto-fonts-cjk-serif
-    noto-fonts-color-emoji
+    unstablePkgs.vscode
   ];
 }

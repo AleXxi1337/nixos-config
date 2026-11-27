@@ -1,25 +1,25 @@
-{ pkgs, ... }:
+# Secure Boot (lanzaboote, in place of systemd-boot), with LUKS unlocked by
+# the TPM (README). The quiet boot and its splash are kirin's
+# (kirin.boot.splash).
+{ lib, pkgs, ... }:
 {
+  boot.loader.systemd-boot.enable = lib.mkForce false;
   boot.loader.efi.canTouchEfiVariables = true;
-  boot.loader.timeout = 0;
 
-  boot.initrd.systemd.enable = true;
-
-  boot.plymouth = {
+  boot.lanzaboote = {
     enable = true;
-    theme = "nixos-bgrt";
-    themePackages = [ (pkgs.callPackage ./plymouth-theme { }) ];
+    pkiBundle = "/var/lib/sbctl";
+    autoGenerateKeys.enable = true;
+    autoEnrollKeys = {
+      enable = true;
+      includeMicrosoftKeys = true;
+    };
   };
-  boot.kernelParams = [
-    "quiet"
-    "splash"
-    "rd.systemd.show_status=false"
-    "rd.udev.log_level=3"
-    "udev.log_priority=3"
-  ];
-  boot.blacklistedKernelModules = [ "serial8250" ];
-  boot.initrd.verbose = false;
-  boot.consoleLogLevel = 0;
 
-  systemd.settings.Manager.ShowStatus = "no";
+  boot.blacklistedKernelModules = [ "serial8250" ];
+
+  environment.systemPackages = with pkgs; [
+    sbctl
+    tpm2-tools
+  ];
 }

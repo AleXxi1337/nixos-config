@@ -1,6 +1,6 @@
 # NixOS Config
 
-NixOS 25.11 with Secure Boot (lanzaboote), LUKS encryption, TPM2 auto-unlock, Btrfs.
+NixOS 26.05 with Secure Boot (lanzaboote), LUKS encryption, TPM2 auto-unlock, Btrfs.
 
 ## Hosts
 
@@ -8,7 +8,22 @@ NixOS 25.11 with Secure Boot (lanzaboote), LUKS encryption, TPM2 auto-unlock, Bt
 |----------|---------------|------|
 | desktop  | /dev/nvme0n1  | user |
 | thinkpad | /dev/nvme0n1  | user |
-| vm       | /dev/vda      | user |
+
+## Layout
+
+```
+flake.nix               inputs and hosts (mkHost)
+modules/                what every host gets (default.nix imports them)
+  nix.nix               nix settings, caches
+  boot.nix              Secure Boot (lanzaboote)
+  system.nix            hostname, locale, user, base packages
+  kirin.nix             the shell (github:AleXxi1337/kirin)
+  audio.nix bluetooth.nix input.nix printing.nix
+  virtualization.nix flutter.nix
+  steam.nix happ.nix    host-only: imported by a host's configuration.nix
+hosts/<name>/           disk layout (disko), hardware, host-only modules
+home/user.nix           home-manager: the user's apps
+```
 
 ## Installation
 
