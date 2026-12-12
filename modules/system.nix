@@ -23,10 +23,12 @@
   programs.zsh.enable = true;
 
   environment.systemPackages = with pkgs; [
+    bubblewrap
     vim
     wget
     curl
     gcc
+    gnumake
     nodejs
     python3
     distrobox

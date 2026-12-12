@@ -31,7 +31,10 @@
     nixfmt
     ripgrep
     lazygit
+    # Containers (Docker: modules/virtualization.nix).
+    lazydocker
     unstablePkgs.claude-code
+    unstablePkgs.codex
     uv
 
     #Archives
@@ -54,17 +57,9 @@
     onlyoffice-desktopeditors
     kdePackages.kdeconnect-kde
 
-    # Theming
-    nwg-look
+    # Theming (GTK is kirin's: adw-gtk3 in its colours)
     qt6Packages.qt6ct
     libsForQt5.qt5ct
-    gsettings-desktop-schemas
-    (colloid-gtk-theme.override {
-      colorVariants = [
-        "dark"
-        "light"
-      ];
-    })
 
     jellyfin-media-player
 

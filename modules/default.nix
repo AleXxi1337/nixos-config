@@ -12,5 +12,6 @@
     ./printing.nix
     ./virtualization.nix
     ./flutter.nix
+    ./artcraft.nix
   ];
 }
